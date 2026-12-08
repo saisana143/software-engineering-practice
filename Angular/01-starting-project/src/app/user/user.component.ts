@@ -9,11 +9,12 @@ import { User } from './user.model';
   styleUrl: './user.component.css',
 })
 export class UserComponent {
-  @Input({required: true}) user!: User;
-  
+  @Input({ required: true }) selected!: boolean;
+  @Input({ required: true }) user!: User;
+
   @Output() select = new EventEmitter<string>();
 
-  get imagePath(){
+  get imagePath() {
     return 'assets/users/' + this.user.avatar;
   }
 
